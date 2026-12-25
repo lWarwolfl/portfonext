@@ -31,7 +31,7 @@ html body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-main {
+.current-main {
   font-family: $font-sans;
 }
 
@@ -85,4 +85,39 @@ svg {
 
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--ink-3);
+}
+
+::view-transition-group(root) {
+  animation-duration: 620ms;
+}
+
+::view-transition-old(root) {
+  opacity: 1;
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.theme-enter {
+  animation: theme-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  .theme-enter {
+    animation: none;
+  }
 }

@@ -1,0 +1,86 @@
+@import '@/styles/globals.scss';
+@import '@/styles/mixins.scss';
+
+.switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: $border-radius-pill;
+  background-color: rgba(18, 18, 20, 0.92);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  font-family: $font-sans;
+  line-height: 1;
+  transform: translateX(-50%);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease,
+    visibility 300ms;
+
+  &.away {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 10px);
+  }
+}
+
+.button {
+  appearance: none;
+  padding: 8px 13px;
+  min-height: 34px;
+  margin: 0;
+  border: 0;
+  border-radius: $border-radius-pill;
+  background-color: transparent;
+  color: #a6a6ae;
+  font: inherit;
+  font-size: 12px;
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+
+  &:hover {
+    color: #f4f4f5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #7aa7ff;
+    outline-offset: 2px;
+  }
+
+  &.active {
+    background-color: #f4f4f5;
+    color: #0a0a0b;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .switcher {
+    bottom: 12px;
+  }
+
+  .button {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switcher,
+  .button {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import GoogleAnalytics from '@/components/layout/GoogleAnalytics'
 import MainLayout from '@/components/layout/MainLayout'
+import { ThemeProvider } from '@/components/themes/ThemeProvider'
 import '@/styles/index.scss'
 import { Analytics } from '@vercel/analytics/react'
 import type { AppProps } from 'next/app'
@@ -25,9 +26,11 @@ export default function App({ Component, pageProps }: AppProps) {
       <GoogleAnalytics />
       <Analytics />
 
-      <MainLayout>
-        <Component {...pageProps} />
-      </MainLayout>
+      <ThemeProvider>
+        <MainLayout>
+          <Component {...pageProps} />
+        </MainLayout>
+      </ThemeProvider>
     </>
   )
 }
