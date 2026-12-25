@@ -1295,7 +1295,9 @@
       gap: 6px;
       overflow-x: auto;
       background: transparent;
+      border-radius: 999px;
       box-shadow: none;
+      border-radius: 0;
       scrollbar-width: none;
     }
 
