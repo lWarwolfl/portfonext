@@ -326,12 +326,6 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      filter: grayscale(1) contrast(1.04);
-      transition: filter 0.5s ease;
-    }
-
-    &:hover .photo {
-      filter: grayscale(0) contrast(1);
     }
 
     figcaption {
