@@ -261,7 +261,6 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border: 1px solid var(--t-line-2);
-  filter: grayscale(1) sepia(0.32) saturate(0.75) contrast(1.06) brightness(0.92);
 }
 .root .portrait figcaption {
   display: flex;
