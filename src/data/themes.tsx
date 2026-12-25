@@ -7,7 +7,7 @@ export interface ThemeInterface {
 }
 
 export const themes: ThemeInterface[] = [
-  { id: 'current', label: 'Current', background: '#0a0a0b' },
+  { id: 'current', label: 'Astral', background: '#0a0a0b' },
   { id: 'editorial', label: 'Editorial', background: '#f3f1ea' },
   { id: 'terminal', label: 'Terminal', background: '#060a0e' },
   { id: 'bento', label: 'Bento', background: '#f2eee6' },
