@@ -369,13 +369,13 @@
   color: var(--t-ink-2);
 }
 .root .tree li::before {
-  content: "├─";
+  content: "|--";
   position: absolute;
   left: 0;
   color: var(--t-muted);
 }
 .root .tree li:last-child::before {
-  content: "└─";
+  content: "`--";
 }
 .root .entry {
   display: grid;
